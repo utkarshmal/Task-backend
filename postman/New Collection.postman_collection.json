@@ -1,0 +1,232 @@
+{
+	"info": {
+		"_postman_id": "9cb67269-524e-44dc-ac49-7a25459a2f12",
+		"name": "New Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46304411",
+		"_collection_link": "https://utkarsh-8866883.postman.co/workspace/Task-API-Workspace~48d5e3a7-0d74-4ef3-b8d8-f4840c554908/collection/46304411-9cb67269-524e-44dc-ac49-7a25459a2f12?action=share&source=collection_link&creator=46304411"
+	},
+	"item": [
+		{
+			"name": "Register User",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Test User\",\r\n  \"email\": \"test@test.com\",\r\n  \"password\": \"123456\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"register"
+					]
+				},
+				"description": "API to register a new user using name,email and password\r\n"
+			},
+			"response": []
+		},
+		{
+			"name": "Login User",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"test@test.com\",\r\n  \"password\": \"123456\"\r\n}\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"login"
+					]
+				},
+				"description": "API to authenticate user using email and password and return JWT token\r\n"
+			},
+			"response": []
+		},
+		{
+			"name": "Create Task",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ODQ5NzhkNDI2NjM3NzRjN2FkZDU4OCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzcwMjk3NjYxLCJleHAiOjE3NzAzODQwNjF9.Vm53xYmESc70bGw6d2dzgsYtKrkV_qcXIdJUdw-l9c0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"My First Secure Task\"\r\n}\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/tasks",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"tasks"
+					]
+				},
+				"description": "API to create a new task for the authenticated user using JWT\r\n"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Tasks",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ODQ5NzhkNDI2NjM3NzRjN2FkZDU4OCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzcwMjk3NjYxLCJleHAiOjE3NzAzODQwNjF9.Vm53xYmESc70bGw6d2dzgsYtKrkV_qcXIdJUdw-l9c0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5000/api/v1/tasks",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"tasks"
+					]
+				},
+				"description": "Fetch all tasks created by the authenticated user.\r\nThis API is protected using JWT bearer token.\r\n"
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Task",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ODQ5NzhkNDI2NjM3NzRjN2FkZDU4OCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzcwMjk3NjYxLCJleHAiOjE3NzAzODQwNjF9.Vm53xYmESc70bGw6d2dzgsYtKrkV_qcXIdJUdw-l9c0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n{\r\n  \"message\": \"Task deleted\"\r\n}\r\n\r\n\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/tasks/69849aee42663774c7add58b",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"tasks",
+						"69849aee42663774c7add58b"
+					]
+				},
+				"description": "Delete a task by ID.\r\nThis API is protected using JWT authentication and allows users to delete only their own tasks\r\n\r\n"
+			},
+			"response": []
+		},
+		{
+			"name": "Update Task",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ODQ5NzhkNDI2NjM3NzRjN2FkZDU4OCIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzcwMjk3NjYxLCJleHAiOjE3NzAzODQwNjF9.Vm53xYmESc70bGw6d2dzgsYtKrkV_qcXIdJUdw-l9c0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"Updated Task Title\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5000/api/v1/tasks/6984a443a8886223a68a3a32",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5000",
+					"path": [
+						"api",
+						"v1",
+						"tasks",
+						"6984a443a8886223a68a3a32"
+					]
+				},
+				"description": "Update an existing task by ID.\r\nThis API is protected using JWT authentication and allows users to update only their own tasks.\r\n"
+			},
+			"response": []
+		}
+	]
+}
