@@ -46,3 +46,9 @@ JWT_SECRET=your_jwt_secret
 1. npm install  
 2. Create `.env` file  
 3. npm run dev
+
+## Scalability Notes
+- Project follows modular architecture (routes, controllers, validators).
+- JWT-based stateless authentication supports horizontal scaling.
+- Can be extended using Redis for caching and rate limiting.
+- Ready for containerization using Docker for deployment.
